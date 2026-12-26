@@ -1,0 +1,222 @@
+# Pi Bot
+
+**Tell Pi what you need. A team of AI Bots plans it and does it on your own computer, and every
+risky step waits for your OK, even from your phone.** Open source, local-first, on macOS,
+Windows and Linux, with an Android app. Built on the [pi](https://github.com/earendil-works/pi)
+agent kernel.
+
+- **Safe by default.** Commands run in a sandbox, every tool call goes through one policy engine,
+  and every change is listed for review; on macOS it rolls back from automatic checkpoints.
+- **Approve from anywhere.** The Android app links to your computer over an end-to-end
+  encrypted connection. Approve a step from your phone and the Bots finish and send the result back.
+- **Bring your coding agents.** Claude Code, Codex, Cursor, OpenCode and Antigravity join as Bots
+  next to your own, in direct and group chats, behind the same approvals.
+- **Yours.** Apache-2.0, no telemetry, local models through Ollama or your own API keys.
+
+<p align="center">
+  <a href="LICENSE"><img alt="License: Apache-2.0" src="https://img.shields.io/badge/license-Apache--2.0-blue"></a>
+  <a href="https://github.com/pibotspace/PiBot/releases"><img alt="Latest release" src="https://img.shields.io/github/v/release/pibotspace/PiBot?include_prereleases"></a>
+  <img alt="Platforms" src="https://img.shields.io/badge/platform-macOS%20%7C%20Windows%20%7C%20Linux%20%7C%20Android-lightgrey">
+  <a href="https://pibot.space"><img alt="Website" src="https://img.shields.io/badge/website-pibot.space-8b5cf6"></a>
+  <a href="https://pibot.space/en/guides/"><img alt="Docs" src="https://img.shields.io/badge/docs-pibot.space%2Fen%2Fguides-0ea5e9"></a>
+</p>
+
+<p align="center">
+  <a href="docs/assets/pibot-intro-60s.mp4"><img src="docs/assets/pibot-intro-15s.gif" width="800" alt="Pi Bot in 15 seconds (click for the 60-second video with sound)"></a>
+</p>
+
+<p align="center">▶ <a href="docs/assets/pibot-intro-60s.mp4">Watch the 60-second video</a> · <a href="https://pibot.space">Download</a> · <a href="docs/guide/README.md">User guide</a> · <a href="https://pibot.space/en/guides/">Online docs</a></p>
+
+[English](README.md) · [中文](README.zh-CN.md) · [日本語](README.ja.md) · [Türkçe](README.tr.md)
+
+Pi Bot is a desktop app in which a team of named Bots works on your own computer. You chat with a
+Bot directly or put several in a group chat, give them a working folder, and they plan, run
+commands, edit files and hand work to each other, while every risky step waits for your approval.
+The "brain" runs on your machine too: chats, files, memory and keys stay local, and only the
+model provider you choose sees the prompts you send.
+
+Website and downloads: <https://pibot.space> · User guide: [docs/guide](docs/guide/README.md) · Online docs: <https://pibot.space/en/guides/>
+
+## Sponsors
+
+<a href="https://modelgo.ai/?utm_source=pibot&amp;utm_medium=sponsorship&amp;utm_content=readme&amp;campaign_id=pibot&amp;ad_group_id=readme" target="_blank" rel="noopener noreferrer">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="docs/assets/sponsors/modelgo-dark.svg" />
+    <source media="(prefers-color-scheme: light)" srcset="docs/assets/sponsors/modelgo-light.svg" />
+    <img src="docs/assets/sponsors/modelgo-light.svg" alt="ModelGo" height="36" />
+  </picture>
+</a>
+
+One API key, every model.
+
+## What's new
+
+**v0.3.0**
+- **Fewer cards, same safety:** Undoable commands in the sandbox (WSL2 or Windows Sandbox on
+  Windows) and read-only checks outside the work folder without network access no longer prompt you
+  each time. Outside the sandbox, Pi Bot checks the action and clearer cards explain why it asks
+  (#77) — you can always allow installs and tests, but sending, spending and permanent deletion
+  still need approval every time.
+- **A reworked interface:** Folder, model and thinking level sit below the message box, things that need
+  you are in one place, Settings has a full page with search, and you can choose avatar colours. Use Quick
+  ask in any app with Option + Space (Alt + Space on Windows and Linux), type @ to switch Bots, or
+  check progress and pause routines from the menu bar or tray.
+- **Chats and groups:** Regenerate replies, edit and resend messages or edit queued ones — a receipt
+  under each reply shows what the Bot read, did and spent. Groups start with a choice of three
+  templates, show one card if a step fails and finish with a summary of steps, members and files.
+- **Work in more places:** Use GitHub Copilot, Kimi Code, Qwen Code, Cline or agents installed in
+  WSL without a model key, and let Bots work on an SSH host or in WSL. The redesigned phone app has
+  five tabs and routine switches, and the Android version from the website lets a Bot operate your
+  phone (off by default).
+- **More:** Routine webhooks, fewer false alarms from routines that check first, redesigned To-dos,
+  Routines and Records pages, the optional Jev judgment model (off by default) and simpler welcome
+  and Connections pages. This release also adds high-risk approvals on the Live Island, a chance to
+  restore changes just after undoing them, reliability fixes and security fixes in Electron 44.9.1.
+
+Earlier versions: [release notes on the website](https://pibot.space/en/releases/) ·
+[all releases on GitHub](https://github.com/pibotspace/PiBot/releases)
+
+## What it does
+
+- **Bots and roles.** Create Bots with a name, a role (developer, researcher, writer, translator,
+  …), their own model, skills, permissions and memory.
+- **Direct and group chats.** A group has a coordinator that plans, hands steps to members and
+  collects the results; you confirm the plan before it runs.
+- **Working folders and changes.** Bots work inside folders you choose. Every change is listed,
+  reviewable and, on macOS, restorable from automatic checkpoints.
+- **Approvals and permissions.** Every tool call goes through one policy engine. Commands run in
+  a sandbox ([`@anthropic-ai/sandbox-runtime`](https://github.com/anthropics/sandbox-runtime)),
+  and approvals, commands and anything sent outward are written to an audit log.
+- **Routines and to-dos.** Scheduled, folder-triggered and connection-triggered tasks.
+- **Connections.** Apps, MCP servers, skills and knowledge bases.
+- **Models.** Local models through Ollama, OpenRouter, your own API keys, and supported
+  subscription sign-ins.
+- **More devices, optional.** An Android app, work locations on other computers or servers, a relay you
+  can host yourself, and use from editors over ACP.
+- **Community client:** [HarmonyOS NEXT](../../tree/community/harmony) (unofficial, maintained by its author).
+
+Pi Bot runs on macOS 13 Ventura or later, Windows 10 / 11 and 64-bit Linux. It has no telemetry,
+and Pi Bot's own servers never receive your chats or files. Besides the model provider you choose,
+it connects only for update checks, the websites and searches your Bots use, and features you turn
+on (phone, work locations, connections), each explained first. See
+[docs/privacy](docs/privacy/en/outbound-connections.md) for every outbound connection.
+
+## Install
+
+Download the desktop app from <https://pibot.space>, then follow
+[Getting started](docs/guide/en/01-getting-started.md).
+
+- **macOS:** from 0.2.1, the DMG on the website is signed with an Apple Developer ID and notarized.
+  An installed 0.2.0 still updates in the app as usual. Your data always stays; the first time it
+  runs as the notarized build (after installing the DMG over an older version, or after the later
+  in-app update that switches over), choose **Always Allow** if macOS asks for Keychain access, and
+  re-enable Accessibility and Screen Recording in Settings › Computer use; if Pi Bot already shows
+  as on in System Settings but Pi Bot still says off, remove it from that list with − and add it
+  back with +.
+- **Windows:** releases are not yet signed with a Windows code-signing certificate; if SmartScreen
+  appears, click **More info › Run anyway**. Windows and Linux (AppImage) update from inside the app.
+
+The Android app downloads from the same site. The iOS app is in public beta: install Apple's
+TestFlight on your iPhone, then open https://testflight.apple.com/join/uUHRmfsu, or
+[build it yourself](apps/mobile/docs/ios-build.md) with a Mac and Xcode.
+
+Every installer is built from this repository by GitHub Actions, with `SHA256SUMS` to check it.
+
+## Build from source
+
+Requirements: Node from [`.nvmrc`](.nvmrc) and pnpm 12.
+
+```sh
+git clone https://github.com/pibotspace/PiBot.git
+cd PiBot
+nvm use
+pnpm install
+pnpm dev        # start the desktop app in development
+```
+
+Set `PIBOT_DATA_DIR` to keep development data apart from an installed Pi Bot. Other commands:
+
+| Command | Purpose |
+|---|---|
+| `pnpm check` | Frozen install, typecheck, lint, policy matrix and tests |
+| `pnpm check:changed [base]` | The same checks limited to what changed |
+| `pnpm verify` | `check`, build, renderer smoke test and the end-to-end acceptance suites |
+| `pnpm build` | electron-vite build (no installer) |
+
+## Repository layout
+
+| Path | Contents |
+|---|---|
+| `apps/desktop` | The Electron app (main process, renderer, packaging) |
+| `apps/mobile` | The Android app (React Native + Expo) |
+| `apps/relay` | The relay for phone and work location connections (Cloudflare Worker) |
+| `apps/runner`, `apps/cli` | The headless work location program (runner) and command-line entry |
+| `apps/plugins` | Bundled plugins (MCP and/or skills) |
+| `packages/teams/builtin` | The roles and groups bundled for offline use; the full role library is [pibot-roles](https://github.com/pibotspace/pibot-roles) |
+| `packages/*` | The brain and its capabilities, in five layers; see [AGENTS.md](AGENTS.md) |
+| `docs/guide`, `docs/privacy` | User guide and outbound-connection notes |
+| `tests`, `tools` | End-to-end suites, the fake model and development tools |
+
+The agent kernel is [pi](https://github.com/earendil-works/pi), pinned as an npm dependency and
+used only in `packages/agent`. The brain does not depend on Electron, so the same code runs
+headless.
+
+## Community
+
+Join the Pi Bot Telegram group to ask questions, share what your Bots are doing and hear about new releases first: [t.me/+zzEe3q-8QflkOTJl](https://t.me/+zzEe3q-8QflkOTJl)
+
+Thanks to [LINUX DO](https://linux.do/) for supporting open-source projects and giving developers
+a place to share and discuss them.
+
+## Contributing
+
+Issues and pull requests are welcome. Please read [CONTRIBUTING.md](CONTRIBUTING.md) and the rules
+in [AGENTS.md](AGENTS.md) first; report security problems as described in
+[SECURITY.md](SECURITY.md), not in public issues.
+
+## Contributors
+
+Thank you to everyone who has contributed to Pi Bot. See the
+[contribution activity](https://github.com/pibotspace/PiBot/graphs/contributors) on GitHub.
+
+<!-- CONTRIBUTORS:START -->
+<table>
+  <tbody>
+    <tr>
+      <td align="center" valign="top"><a href="https://github.com/w01fb0ss"><img src="https://github.com/w01fb0ss.png?size=96" width="64" height="64" alt="@w01fb0ss" /><br /><sub><b>@w01fb0ss</b></sub></a></td>
+      <td align="center" valign="top"><a href="https://github.com/Pybsama"><img src="https://github.com/Pybsama.png?size=96" width="64" height="64" alt="@Pybsama" /><br /><sub><b>@Pybsama</b></sub></a></td>
+      <td align="center" valign="top"><a href="https://github.com/agooll"><img src="https://github.com/agooll.png?size=96" width="64" height="64" alt="@agooll" /><br /><sub><b>@agooll</b></sub></a></td>
+      <td align="center" valign="top"><a href="https://github.com/rajnishmanitiwari"><img src="https://github.com/rajnishmanitiwari.png?size=96" width="64" height="64" alt="@rajnishmanitiwari" /><br /><sub><b>@rajnishmanitiwari</b></sub></a></td>
+      <td align="center" valign="top"><a href="https://github.com/brainsparker"><img src="https://github.com/brainsparker.png?size=96" width="64" height="64" alt="@brainsparker" /><br /><sub><b>@brainsparker</b></sub></a></td>
+      <td align="center" valign="top"><a href="https://github.com/yuearc"><img src="https://github.com/yuearc.png?size=96" width="64" height="64" alt="@yuearc" /><br /><sub><b>@yuearc</b></sub></a></td>
+    </tr>
+    <tr>
+      <td align="center" valign="top"><a href="https://github.com/juemimgcd"><img src="https://github.com/juemimgcd.png?size=96" width="64" height="64" alt="@juemimgcd" /><br /><sub><b>@juemimgcd</b></sub></a></td>
+      <td align="center" valign="top"><a href="https://github.com/coolpope"><img src="https://github.com/coolpope.png?size=96" width="64" height="64" alt="@coolpope" /><br /><sub><b>@coolpope</b></sub></a></td>
+      <td align="center" valign="top"><a href="https://github.com/Burakceliks"><img src="https://github.com/Burakceliks.png?size=96" width="64" height="64" alt="@Burakceliks" /><br /><sub><b>@Burakceliks</b></sub></a></td>
+      <td align="center" valign="top"><a href="https://github.com/eltociear"><img src="https://github.com/eltociear.png?size=96" width="64" height="64" alt="@eltociear" /><br /><sub><b>@eltociear</b></sub></a></td>
+      <td align="center" valign="top"><a href="https://github.com/Suyog007"><img src="https://github.com/Suyog007.png?size=96" width="64" height="64" alt="@Suyog007" /><br /><sub><b>@Suyog007</b></sub></a></td>
+      <td align="center" valign="top"><a href="https://github.com/wshuai190"><img src="https://github.com/wshuai190.png?size=96" width="64" height="64" alt="@wshuai190" /><br /><sub><b>@wshuai190</b></sub></a></td>
+    </tr>
+    <tr>
+      <td align="center" valign="top"><a href="https://github.com/peJoJo"><img src="https://github.com/peJoJo.png?size=96" width="64" height="64" alt="@peJoJo" /><br /><sub><b>@peJoJo</b></sub></a></td>
+      <td align="center" valign="top"><a href="https://github.com/KGKallasmaa"><img src="https://github.com/KGKallasmaa.png?size=96" width="64" height="64" alt="@KGKallasmaa" /><br /><sub><b>@KGKallasmaa</b></sub></a></td>
+    </tr>
+  </tbody>
+</table>
+<!-- CONTRIBUTORS:END -->
+
+## Star History
+
+<a href="https://www.star-history.com/#pibotspace/PiBot&Date">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="https://api.star-history.com/svg?repos=pibotspace/PiBot&type=Date&theme=dark" />
+    <source media="(prefers-color-scheme: light)" srcset="https://api.star-history.com/svg?repos=pibotspace/PiBot&type=Date" />
+    <img alt="Star History Chart" src="https://api.star-history.com/svg?repos=pibotspace/PiBot&type=Date" />
+  </picture>
+</a>
+
+## License
+
+[Apache License 2.0](LICENSE). See [NOTICE](NOTICE) and
+[THIRD_PARTY_NOTICES](THIRD_PARTY_NOTICES) for attributions.
